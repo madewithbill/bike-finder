@@ -8,13 +8,9 @@ import { RouterLink } from 'vue-router'
 const isAuthenticated = ref(false)
 
 onMounted(() => {
-  const { data } = supabase.auth.onAuthStateChange((e) => {
-    if (e === 'SIGNED_IN') {
-      isAuthenticated.value = true
-    }
-    if (e === 'SIGNED_OUT') {
-      isAuthenticated.value = false
-    }
+  const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+    // Reset links emit PASSWORD_RECOVERY rather than SIGNED_IN, so check the session
+    isAuthenticated.value = !!session
   })
 })
 
