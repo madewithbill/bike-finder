@@ -1,3 +1,5 @@
+import '@fontsource-variable/inter'
+import '@fontsource-variable/inter/wght-italic.css'
 import './assets/base.css'
 
 import { createApp } from 'vue'
